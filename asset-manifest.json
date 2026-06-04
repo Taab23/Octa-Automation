@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/Octa-Automation/static/css/main.9aa0443d.css",
+    "main.js": "/Octa-Automation/static/js/main.d8ccd35f.js",
+    "static/js/453.441c5b37.chunk.js": "/Octa-Automation/static/js/453.441c5b37.chunk.js",
+    "index.html": "/Octa-Automation/index.html",
+    "main.9aa0443d.css.map": "/Octa-Automation/static/css/main.9aa0443d.css.map",
+    "main.d8ccd35f.js.map": "/Octa-Automation/static/js/main.d8ccd35f.js.map",
+    "453.441c5b37.chunk.js.map": "/Octa-Automation/static/js/453.441c5b37.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.9aa0443d.css",
+    "static/js/main.d8ccd35f.js"
+  ]
+}
