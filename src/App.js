@@ -14,7 +14,7 @@ import Products from "./Pages/Products";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/Octa-Automation">
       <Navbar />
 
       <Routes>
