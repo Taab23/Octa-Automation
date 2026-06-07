@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import logo from "../Assets/Images/logo.png";
 
 function Navbar() {
     return (
@@ -14,9 +15,46 @@ function Navbar() {
                 zIndex: 1000,
             }}
         >
-            <h2 style={{ color: "#00A3FF" }}>
-                OCTA AUTOMATION SOLUTION
-            </h2>
+            <div
+                style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "15px",
+                }}
+            >
+                <img
+                    src={logo}
+                    alt="Octa Automation"
+                    style={{
+                        height: "50px",
+                        width: "auto",
+                    }}
+                />
+
+            {/*    <div>
+                    <h2
+                        style={{
+                            color: "#00A3FF",
+                            margin: 0,
+                            fontSize: "28px",
+                            fontWeight: "800",
+                        }}
+                    >
+                        OCTA
+                    </h2>
+
+                    <p
+                        style={{
+                            color: "#fff",
+                            margin: 0,
+                            fontSize: "12px",
+                            letterSpacing: "2px",
+                        }}
+                    >
+                        AUTOMATION SOLUTION
+                    </p>
+                </div> */}
+            </div>
 
             <div
                 style={{
@@ -25,23 +63,25 @@ function Navbar() {
                     marginRight: "115px",
                 }}
             >
-                <Link style={linkStyle} to="/">Home</Link>
-                <Link style={linkStyle} to="/about">About</Link>
-                <Link style={linkStyle} to="/products">Products</Link>
-                <Link style={linkStyle} to="/service">Services</Link>
-                <Link style={linkStyle} to="/solutions">Solutions</Link>
-                <Link style={linkStyle} to="/project">Projects</Link>
-                <Link style={linkStyle} to="/career">Career</Link>
-                <Link style={linkStyle} to="/contact">Contact</Link>
+                <NavLink to="/" style={navStyle}>Home</NavLink>
+                <NavLink to="/about" style={navStyle}>About</NavLink>
+                <NavLink to="/products" style={navStyle}>Products</NavLink>
+                <NavLink to="/service" style={navStyle}>Services</NavLink>
+                <NavLink to="/solutions" style={navStyle}>Solutions</NavLink>
+                <NavLink to="/project" style={navStyle}>Projects</NavLink>
+                <NavLink to="/career" style={navStyle}>Career</NavLink>
+                <NavLink to="/contact" style={navStyle}>Contact</NavLink>
             </div>
         </nav>
     );
 }
 
-const linkStyle = {
-    color: "white",
+const navStyle = ({ isActive }) => ({
+    color: isActive ? "#00A3FF" : "white",
     textDecoration: "none",
-    fontWeight: "500",
-};
+    fontWeight: isActive ? "700" : "500",
+    borderBottom: isActive ? "2px solid #00A3FF" : "none",
+    paddingBottom: "4px",
+});
 
 export default Navbar;

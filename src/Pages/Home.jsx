@@ -1,4 +1,8 @@
 import React, { useState } from "react";
+import myImage from "../Assets/Images/img.jpeg";
+import aa from "../Assets/Images/aa.PNG";
+import sk from "../Assets/Images/sk.PNG";
+import no from "../Assets/Images/no.PNG";
 
 function Home() {
     // Dark/Light Mode State
@@ -178,10 +182,10 @@ function Home() {
 
                     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "40px" }}>
                         {[
-                            { name: "Sharif sheikh", role: "Principal Systems Architect", spec: "DCS & Redundant Fieldbus Topologies", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIf4R5qPKHPNMyAqV-FjS_OTBB8pfUV29Phg&s" },
-                            { name: "MD Mohiuddin", role: "PLC/SCADA Programmer, Database", spec: "WinCC Professional & Safety Integrated Database Reports", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIf4R5qPKHPNMyAqV-FjS_OTBB8pfUV29Phg&s" },
-                            { name: "Noman Khan", role: "Electrical Dept Head", spec: "Panel & MCC specialist", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIf4R5qPKHPNMyAqV-FjS_OTBB8pfUV29Phg&s" },
-                            { name: "Aafin Ansari", role: "Lead PLC/SCADA Programmer, Reports Master", spec: "WinCC Professional & Safety Integrated  Database Reports", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIf4R5qPKHPNMyAqV-FjS_OTBB8pfUV29Phg&s" },
+                            { name: "Sharif sheikh", role: "Principal Systems Architect", spec: "DCS & Redundant Fieldbus Topologies", img: sk},
+                            { name: "MD Mohiuddin", role: "PLC/SCADA Programmer, Database", spec: "WinCC Professional & Safety Integrated Database Reports", img: myImage },
+                            { name: "MD Noman", role: "Electrical Dept Head", spec: "MCC, PCC, VCB, ACB, PLC DCS specialist", img: no},
+                            { name: "Aafin Ansari", role: "Lead PLC/SCADA Programmer, Reports Master", spec: "WinCC Professional & Safety Integrated  Database Reports", img: aa },
 
                         ].map((eng, idx) => (
                             <div key={idx} style={{ backgroundColor: theme.surface, borderRadius: "8px", overflow: "hidden", display: "flex", width: "100%", maxWidth: "500px", border: `1px solid ${theme.border}` }}>

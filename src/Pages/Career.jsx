@@ -51,6 +51,14 @@ function Career() {
       experience: "2+ Years",
       stack: "MQTT • OPC UA • Node-RED • Python",
       duties: "Bridge physical shop-floor data streams to enterprise cloud layers, construct OEE monitoring pipelines, and manage API gateways."
+    },
+    {
+      role: "Industrial IoT (IIoT) Developer",
+      department: "Digitalization & Industry 4.0 Labs",
+      type: "Full-Time",
+      experience: "2+ Years",
+      stack: "MQTT • OPC UA • Node-RED • Python",
+      duties: "Bridge physical shop-floor data streams to enterprise cloud layers, construct OEE monitoring pipelines, and manage API gateways."
     }
   ];
 

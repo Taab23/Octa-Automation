@@ -41,7 +41,7 @@ function About() {
           onClick={() => setDarkMode(!darkMode)}
           style={{
             position: "fixed",
-            top: "35px",
+            top: "15px",
             right: "20px",
             zIndex: 1000,
             padding: "10px 20px",

@@ -109,68 +109,236 @@ function Contact() {
 
             <form
               onSubmit={(e) => e.preventDefault()}
-              style={{ display: "flex", flexDirection: "column", gap: "20px" }}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "24px",
+                maxWidth: "700px",
+                margin: "0 auto",
+                textAlign: "left"
+              }}
             >
-              <div>
-                <input
-                  type="text"
-                  placeholder="Full Name / Company Representative"
-                  style={getInputStyle("name")}
-                  onFocus={() => setActiveInput("name")}
+              <h2 style={{ fontSize: "28px", color: darkMode ? "#FFF" : "#0B0F19", fontWeight: "bold", marginBottom: "10px" }}>
+                Send Us a Message
+              </h2>
+
+              {/* 1. Why are you contacting us? Dropdown */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <label style={{ fontSize: "14px", fontWeight: "6px", color: darkMode ? "#CCC" : "#333" }}>
+                  Why are you contacting us? <span style={{ color: "red" }}>*</span>
+                </label>
+                <select
+                  style={getInputStyle("contactReason")}
+                  onFocus={() => setActiveInput("contactReason")}
                   onBlur={() => setActiveInput(null)}
-                />
+                  defaultValue=""
+                >
+                  <option value="" disabled>What info are you looking for?</option>
+                  <option value="quote">Request a Project Quote</option>
+                  <option value="support">Technical Support</option>
+                  <option value="partnership">Partnership Opportunity</option>
+                </select>
               </div>
 
-              <div>
+              {/* 2. What are you interested in? Dropdown */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <label style={{ fontSize: "14px", fontWeight: "6px", color: darkMode ? "#CCC" : "#333" }}>
+                  What are you interested in? <span style={{ color: "red" }}>*</span>
+                </label>
+                <select
+                  style={getInputStyle("interest")}
+                  onFocus={() => setActiveInput("interest")}
+                  onBlur={() => setActiveInput(null)}
+                  defaultValue=""
+                >
+                  <option value="" disabled>Select topic</option>
+                  <option value="plc">Siemens PLC Migration / Programming</option>
+                  <option value="scada">SCADA & HMI Topology Design</option>
+                  <option value="cabinet">Electrical Cabinet Engineering</option>
+                </select>
+              </div>
+
+              {/* 3. First Name & Last Name (Side by Side Grid) */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <label style={{ fontSize: "14px", color: darkMode ? "#CCC" : "#333" }}>First Name <span style={{ color: "red" }}>*</span></label>
+                  <input
+                    type="text"
+                    style={getInputStyle("firstName")}
+                    onFocus={() => setActiveInput("firstName")}
+                    onBlur={() => setActiveInput(null)}
+                  />
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <label style={{ fontSize: "14px", color: darkMode ? "#CCC" : "#333" }}>Last Name <span style={{ color: "red" }}>*</span></label>
+                  <input
+                    type="text"
+                    style={getInputStyle("lastName")}
+                    onFocus={() => setActiveInput("lastName")}
+                    onBlur={() => setActiveInput(null)}
+                  />
+                </div>
+              </div>
+
+              {/* 4. Corporate Email Address */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <label style={{ fontSize: "14px", color: darkMode ? "#CCC" : "#333" }}>Email Address <span style={{ color: "red" }}>*</span></label>
                 <input
                   type="email"
-                  placeholder="Corporate Email Address"
                   style={getInputStyle("email")}
                   onFocus={() => setActiveInput("email")}
                   onBlur={() => setActiveInput(null)}
                 />
               </div>
 
-              <div>
+              {/* 5. Phone */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <label style={{ fontSize: "14px", color: darkMode ? "#CCC" : "#333" }}>Phone <span style={{ color: "red" }}>*</span></label>
                 <input
                   type="text"
-                  placeholder="Phone (Include Extension if applicable)"
+                  placeholder="Include Extension if applicable"
                   style={getInputStyle("phone")}
                   onFocus={() => setActiveInput("phone")}
                   onBlur={() => setActiveInput(null)}
                 />
               </div>
 
-              <div>
+              {/* 6. Country Dropdown */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <label style={{ fontSize: "14px", color: darkMode ? "#CCC" : "#333" }}>Country <span style={{ color: "red" }}>*</span></label>
+                <select
+                  style={getInputStyle("country")}
+                  onFocus={() => setActiveInput("country")}
+                  onBlur={() => setActiveInput(null)}
+                  defaultValue="India"
+                >
+                  <option value="India">India</option>
+                  <option value="US">United States</option>
+                  <option value="DE">Germany</option>
+                </select>
+              </div>
+
+              {/* 7. Company Name */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <label style={{ fontSize: "14px", color: darkMode ? "#CCC" : "#333" }}>Company <span style={{ color: "red" }}>*</span></label>
+                <input
+                  type="text"
+                  style={getInputStyle("company")}
+                  onFocus={() => setActiveInput("company")}
+                  onBlur={() => setActiveInput(null)}
+                />
+              </div>
+
+              {/* 8. Industry Dropdown */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <label style={{ fontSize: "14px", color: darkMode ? "#CCC" : "#333" }}>Industry <span style={{ color: "red" }}>*</span></label>
+                <select
+                  style={getInputStyle("industry")}
+                  onFocus={() => setActiveInput("industry")}
+                  onBlur={() => setActiveInput(null)}
+                  defaultValue=""
+                >
+                  <option value="" disabled>Select Industry</option>
+                  <option value="automation">Industrial Automation</option>
+                  <option value="food">Food & Beverage (Ice Cream Plant)</option>
+                  <option value="power">Power & Energy</option>
+                </select>
+              </div>
+
+              {/* 9. Job Function & Job Role (Side by Side Grid) */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <label style={{ fontSize: "14px", color: darkMode ? "#CCC" : "#333" }}>Job Function <span style={{ color: "red" }}>*</span></label>
+                  <select
+                    style={getInputStyle("jobFunction")}
+                    onFocus={() => setActiveInput("jobFunction")}
+                    onBlur={() => setActiveInput(null)}
+                    defaultValue=""
+                  >
+                    <option value="" disabled>Select a job function</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="operations">Operations</option>
+                  </select>
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <label style={{ fontSize: "14px", color: darkMode ? "#CCC" : "#333" }}>Job Role <span style={{ color: "red" }}>*</span></label>
+                  <select
+                    style={getInputStyle("jobRole")}
+                    onFocus={() => setActiveInput("jobRole")}
+                    onBlur={() => setActiveInput(null)}
+                    defaultValue=""
+                  >
+                    <option value="" disabled>Select a job role</option>
+                    <option value="programmer">PLC/SCADA Programmer</option>
+                    <option value="manager">Project Manager</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* 10. Comments Layout with Character Counter header */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <div style={{ display: "flex", justifyContent: "between", alignItems: "center", justifyContent: "space-between" }}>
+                  <label style={{ fontSize: "14px", color: darkMode ? "#CCC" : "#333" }}>Comments <span style={{ color: "red" }}>*</span></label>
+                  <span style={{ fontSize: "12px", color: "#777" }}>0 of 900 max characters</span>
+                </div>
                 <textarea
                   rows="5"
-                  placeholder="Outline your automation system requirement (e.g., Siemens PLC migration, new SCADA topology, electrical cabinet engineering)..."
+                  maxLength="900"
+                  placeholder="Outline your automation system requirement..."
                   style={getInputStyle("requirement")}
                   onFocus={() => setActiveInput("requirement")}
                   onBlur={() => setActiveInput(null)}
                 ></textarea>
               </div>
 
-              <button
-                onMouseEnter={() => setBtnHovered(true)}
-                onMouseLeave={() => setBtnHovered(false)}
-                style={{
-                  width: "100%",
-                  padding: "16px",
-                  background: btnHovered ? theme.accentSuccess : theme.accent,
-                  color: "white",
-                  border: "none",
-                  borderRadius: "6px",
-                  fontSize: "16px",
-                  fontWeight: "bold",
-                  cursor: "pointer",
-                  boxShadow: `0 4px 15px ${btnHovered ? "rgba(16,185,129,0.3)" : "rgba(0,163,255,0.3)"}`,
-                  transition: "all 0.25s ease",
-                  marginTop: "10px"
-                }}
-              >
-                Dispatch Technical Request
-              </button>
+              {/* 11. Marketing Consent Checkbox */}
+              <div style={{ display: "flex", alignItems: "flex-start", gap: "10px", marginTop: "10px" }}>
+                <input type="checkbox" id="marketing" style={{ marginTop: "4px", cursor: "pointer" }} />
+                <label htmlFor="marketing" style={{ fontSize: "13px", color: darkMode ? "#BBB" : "#555", lineHeight: "1.4", cursor: "pointer" }}>
+                  Yes, I would like to receive technical updates and solutions updates from Octa Automation based on my preferences. See <span style={{ color: theme.accent, textDecoration: "underline", cursor: "pointer" }}>consent statement</span>.
+                </label>
+              </div>
+
+              {/* 12. ACTION BUTTONS ROW (Cancel and Submit side-by-side) */}
+              <div style={{ display: "flex", gap: "16px", justifyContent: "flex-end", marginTop: "20px" }}>
+                <button
+                  type="button"
+                  onClick={() => alert("Form Cleared/Cancelled")}
+                  style={{
+                    padding: "12px 28px",
+                    background: "transparent",
+                    color: darkMode ? "#FFF" : "#333",
+                    border: darkMode ? "1px solid #555" : "1px solid #CCC",
+                    borderRadius: "4px",
+                    fontSize: "15px",
+                    fontWeight: "bold",
+                    cursor: "pointer",
+                    transition: "all 0.2s ease"
+                  }}
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  onMouseEnter={() => setBtnHovered(true)}
+                  onMouseLeave={() => setBtnHovered(false)}
+                  style={{
+                    padding: "12px 32px",
+                    background: btnHovered ? theme.accentSuccess : theme.accent,
+                    color: "white",
+                    border: "none",
+                    borderRadius: "4px",
+                    fontSize: "15px",
+                    fontWeight: "bold",
+                    cursor: "pointer",
+                    boxShadow: `0 4px 12px ${btnHovered ? "rgba(16,185,129,0.2)" : "rgba(0,163,255,0.2)"}`,
+                    transition: "all 0.25s ease"
+                  }}
+                >
+                  Submit
+                </button>
+              </div>
             </form>
           </div>
 

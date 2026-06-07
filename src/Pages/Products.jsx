@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 function Products() {
     // Dark/Light Mode State (Unified layout variable)
@@ -214,29 +215,71 @@ function Products() {
                                             <strong>Protocols:</strong> <span style={{ color: theme.text }}>{prod.compatibility}</span>
                                         </div>
 
-                                        <button style={{
-                                            width: "100%",
-                                            backgroundColor: "transparent",
-                                            color: theme.text,
-                                            border: `1px solid ${theme.border}`,
-                                            padding: "10px",
-                                            borderRadius: "4px",
-                                            fontWeight: "600",
-                                            fontSize: "13.5px",
-                                            cursor: "pointer",
-                                            transition: "all 0.2s ease"
-                                        }}
-                                            onMouseEnter={(e) => {
-                                                e.target.style.borderColor = theme.accent;
-                                                e.target.style.color = theme.accent;
-                                            }}
-                                            onMouseLeave={(e) => {
-                                                e.target.style.borderColor = theme.border;
-                                                e.target.style.color = theme.text;
-                                            }}
-                                        >
-                                            📥 Download Data Sheet (PDF)
-                                        </button>
+                                        <div style={{ display: "flex", gap: "12px", width: "100%", marginTop: "10px" }}>
+
+                                            {/* 1. ORDER NOW BUTTON */}
+                                            <button
+                                                onClick={() => {
+                                                    // Replace this alert with your state toggle to open the order form modal, 
+                                                    // e.g., setOrderModalOpen(true)
+                                                    alert("Opening Order Form...");
+                                                }}
+                                                style={{
+                                                    flex: 1,
+                                                    backgroundColor: theme.accent,
+                                                    color: "white",
+                                                    border: "none",
+                                                    padding: "12px",
+                                                    borderRadius: "4px",
+                                                    fontWeight: "600",
+                                                    fontSize: "13.5px",
+                                                    cursor: "pointer",
+                                                    transition: "all 0.2s ease",
+                                                    boxShadow: `0 4px 10px rgba(0, 163, 255, 0.15)`
+                                                }}
+                                                onMouseEnter={(e) => {
+                                                    // Optional subtle hover color change for solid button
+                                                    e.target.style.opacity = "0.9";
+                                                }}
+                                                onMouseLeave={(e) => {
+                                                    e.target.style.opacity = "1";
+                                                }}
+                                            >
+                                                🛒 Order Now
+                                            </button>
+
+                                            {/* 2. SEND ENQUIRY BUTTON (Navigates to Contact Page) */}
+                                            <Link
+                                                to="/contact"
+                                                style={{ flex: 1, textDecoration: "none" }}
+                                            >
+                                                <button
+                                                    style={{
+                                                        width: "100%",
+                                                        backgroundColor: "transparent",
+                                                        color: theme.text,
+                                                        border: `1px solid ${theme.border}`,
+                                                        padding: "11px", // Adjusting slightly to perfectly match height with the border
+                                                        borderRadius: "4px",
+                                                        fontWeight: "600",
+                                                        fontSize: "13.5px",
+                                                        cursor: "pointer",
+                                                        transition: "all 0.2s ease"
+                                                    }}
+                                                    onMouseEnter={(e) => {
+                                                        e.target.style.borderColor = theme.accent;
+                                                        e.target.style.color = theme.accent;
+                                                    }}
+                                                    onMouseLeave={(e) => {
+                                                        e.target.style.borderColor = theme.border;
+                                                        e.target.style.color = theme.text;
+                                                    }}
+                                                >
+                                                    ✉️ Send Enquiry
+                                                </button>
+                                            </Link>
+
+                                        </div>
                                     </div>
 
                                 </div>
