@@ -98,7 +98,7 @@ function Home() {
                     </div>
 
                     <h1 style={{ fontSize: "65px", fontWeight: "800", marginBottom: "20px", lineHeight: "1.1", maxWidth: "800px", color: "#FFFFFF" }}>
-                        Engineering The <span style={{ color: theme.accent }}>Future</span> of Automation
+                        Engineering The <span style={{ color: theme.accent }}>Future</span> of Automation and TAAB
                     </h1>
 
                     <p style={{ maxWidth: "650px", fontSize: "19px", lineHeight: "1.6", color: "#E2E8F0", marginBottom: "35px" }}>
